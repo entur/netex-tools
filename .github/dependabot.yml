@@ -11,6 +11,12 @@ updates:
       time: "06:00"
       timezone: "Europe/Oslo"
     open-pull-requests-limit: 100
+    # Minor and patch updates come as one PR; majors get their own.
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     cooldown:
       default-days: 4
       exclude: ["entur/*"]
@@ -41,6 +47,12 @@ updates:
       time: "06:00"
       timezone: "Europe/Oslo"
     open-pull-requests-limit: 100
+    # Minor and patch updates come as one PR; majors get their own.
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     cooldown:
       default-days: 4
       exclude: ["org.entur*", "org.rutebanken*"]
