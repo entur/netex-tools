@@ -36,7 +36,7 @@ jobs:
       - name: Run maven build
         run: ./mvnw verify
       - name: Upload artifact
-        uses: actions/upload-artifact@v4.6.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           path: netex-tools/target/*.jar
   publish-release:
