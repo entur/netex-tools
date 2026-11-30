@@ -11,12 +11,12 @@ updates:
       time: "06:00"
       timezone: "Europe/Oslo"
     open-pull-requests-limit: 100
-    # Minor and patch updates come as one PR; majors get their own.
+    # All action updates come as one PR, majors included: CI exercises every
+    # action on each run, so a green build covers them as well as separate PRs.
     groups:
-      minor-and-patch:
+      all:
         applies-to: version-updates
         patterns: ["*"]
-        update-types: ["minor", "patch"]
     cooldown:
       default-days: 4
       exclude: ["entur/*"]
