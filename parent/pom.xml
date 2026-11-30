@@ -32,7 +32,7 @@
         <kotlinx.serialization.version>1.8.1</kotlinx.serialization.version>
 
         <!-- Test lib versions -->
-        <junit.version>5.10.2</junit.version>
+        <junit.version>6.1.3</junit.version>
         <kotlin.compiler.jvmTarget>17</kotlin.compiler.jvmTarget>
         <!-- Maven/plugin properties -->
         <maven.compiler.source>21</maven.compiler.source>
