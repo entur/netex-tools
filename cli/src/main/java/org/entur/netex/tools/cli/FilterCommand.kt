@@ -1,6 +1,7 @@
 package org.entur.netex.tools.cli
 
 import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.Context
 import com.github.ajalt.clikt.parameters.options.option
 import com.github.ajalt.clikt.parameters.options.required
 import com.github.ajalt.clikt.parameters.types.file
@@ -8,10 +9,10 @@ import org.entur.netex.tools.lib.app.FilterNetexApp
 import org.entur.netex.tools.lib.config.CliConfig
 import org.entur.netex.tools.lib.config.JsonConfig
 
-class FilterCommand : CliktCommand(
-    name = "filter",
-    help = "Filter a NeTEx dataset and write the result to an output directory."
-) {
+class FilterCommand : CliktCommand(name = "filter") {
+    override fun help(context: Context) =
+        "Filter a NeTEx dataset and write the result to an output directory."
+
     private val cliConfigFile by option(
         "--cli-config",
         help = "Path to CLI config JSON file (optional). If omitted, defaults are used."

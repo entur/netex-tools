@@ -1,6 +1,7 @@
 package org.entur.netex.tools.cli
 
 import com.github.ajalt.clikt.core.MissingOption
+import com.github.ajalt.clikt.core.parse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test

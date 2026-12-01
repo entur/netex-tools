@@ -27,7 +27,7 @@
         </license>
     </licenses>
     <properties>
-        <jreleaser-maven-plugin.version>1.18.0</jreleaser-maven-plugin.version>
+        <jreleaser-maven-plugin.version>1.27.0</jreleaser-maven-plugin.version>
     </properties>
 
     <modules>
@@ -114,12 +114,12 @@
                                 </configuration>
                             </execution>
                         </executions>
-                        <version>3.10.1</version>
+                        <version>3.12.0</version>
                     </plugin>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-source-plugin</artifactId>
-                        <version>3.3.1</version>
+                        <version>3.4.0</version>
                         <executions>
                             <execution>
                                 <id>attach-sources</id>
