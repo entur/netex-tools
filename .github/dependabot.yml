@@ -1,4 +1,7 @@
-# One PR per dependency so Freyja can assess and merge it (no groups).
+# Minor and patch updates come as one PR per ecosystem (group minor-and-patch).
+# Freyja merges a group only if it would merge each update in it alone.
+# Majors, security updates, @types/* (no release notes), docker, helm and
+# terraform get one PR per dependency.
 # 4 day cooldown, except for the Entur packages listed under exclude.
 # Same file in every repo: comment out the ecosystems the repo does not use.
 version: 2
@@ -11,12 +14,11 @@ updates:
       time: "06:00"
       timezone: "Europe/Oslo"
     open-pull-requests-limit: 100
-    # All action updates come as one PR, majors included: CI exercises every
-    # action on each run, so a green build covers them as well as separate PRs.
     groups:
-      all:
-        applies-to: version-updates
+      minor-and-patch:
+        applies-to: "version-updates"
         patterns: ["*"]
+        update-types: ["minor", "patch"]
     cooldown:
       default-days: 4
       exclude: ["entur/*"]
@@ -32,6 +34,11 @@ updates:
   #       time: "06:00"
   #       timezone: "Europe/Oslo"
   #     open-pull-requests-limit: 100
+  #     groups:
+  #       minor-and-patch:
+  #         applies-to: "version-updates"
+  #         patterns: ["*"]
+  #         update-types: ["minor", "patch"]
   #     cooldown:
   #       default-days: 4
   #       exclude: ["org.entur*", "org.rutebanken*"]
@@ -47,10 +54,9 @@ updates:
       time: "06:00"
       timezone: "Europe/Oslo"
     open-pull-requests-limit: 100
-    # Minor and patch updates come as one PR; majors get their own.
     groups:
       minor-and-patch:
-        applies-to: version-updates
+        applies-to: "version-updates"
         patterns: ["*"]
         update-types: ["minor", "patch"]
     cooldown:
@@ -68,6 +74,12 @@ updates:
   #       time: "06:00"
   #       timezone: "Europe/Oslo"
   #     open-pull-requests-limit: 100
+  #     groups:
+  #       minor-and-patch:
+  #         applies-to: "version-updates"
+  #         patterns: ["*"]
+  #         exclude-patterns: ["@types/*"]
+  #         update-types: ["minor", "patch"]
   #     cooldown:
   #       default-days: 4
   #       exclude: ["@entur/*"]
@@ -83,6 +95,12 @@ updates:
   #       time: "06:00"
   #       timezone: "Europe/Oslo"
   #     open-pull-requests-limit: 100
+  #     groups:
+  #       minor-and-patch:
+  #         applies-to: "version-updates"
+  #         patterns: ["*"]
+  #         exclude-patterns: ["@types/*"]
+  #         update-types: ["minor", "patch"]
   #     cooldown:
   #       default-days: 4
   #       exclude: ["@entur/*"]
