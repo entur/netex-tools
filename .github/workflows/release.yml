@@ -1,0 +1,30 @@
+name: Release
+
+# Manual release. Pushes to main only build; run this to publish to Maven Central.
+on:
+  workflow_dispatch:
+    inputs:
+      next_version:
+        description: "Increment to apply to the version in pom.xml"
+        required: true
+        default: patch
+        type: choice
+        options: [patch, minor, major]
+
+jobs:
+  publish-release:
+    if: github.ref == 'refs/heads/main'
+    name: Publish release to maven central
+    permissions:
+      contents: write # push the version commits and the tag
+      issues: write
+    uses: entur/gha-maven-central/.github/workflows/maven-publish.yml@v1
+    secrets: inherit
+    with:
+      java_distribution: temurin
+      java_version: 17 # match the test JDK
+      push_to_repo: true # write the released version and the next snapshot back to main
+      snapshot: false
+      next_version: ${{ inputs.next_version }}
+      # Build the branch tip, not the commit the run was started on.
+      git_ref: ${{ github.ref_name }}
