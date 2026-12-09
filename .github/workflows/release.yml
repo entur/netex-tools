@@ -26,3 +26,5 @@ jobs:
       push_to_repo: true # write the released version and the next snapshot back to main
       snapshot: false
       next_version: ${{ inputs.next_version }}
+      # Build the branch tip, not the commit the run was started on.
+      git_ref: ${{ github.ref_name }}
