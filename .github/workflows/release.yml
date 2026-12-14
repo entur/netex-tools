@@ -1,4 +1,4 @@
-name: Release
+name: Release to Maven Central
 
 # Manual release. Pushes to main only build; run this to publish to Maven Central.
 on:

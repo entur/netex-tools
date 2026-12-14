@@ -645,7 +645,7 @@ Replace `VERSION` with the version in the Maven Central badge above.
 ## Releasing
 
 Pushes to `main` only build. To publish a release to Maven Central, open
-[Actions > Release](https://github.com/entur/netex-tools/actions/workflows/release.yml),
+[Actions > Release to Maven Central](https://github.com/entur/netex-tools/actions/workflows/release.yml),
 click **Run workflow** and choose the increment:
 
 | From `1.2.3-SNAPSHOT` | Releases | Next version |
