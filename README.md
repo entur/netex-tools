@@ -1,4 +1,4 @@
-# netex-tools
+# netex-tools [![Maven Central](https://img.shields.io/maven-central/v/org.entur.ror/netex-tools-lib)](https://central.sonatype.com/artifact/org.entur.ror/netex-tools-lib)
 
 Tools to parse, filter, and transform NeTEx (Network and Timetable Exchange) XML datasets.
 NeTEx is the EU standard format for exchanging public transport data including
@@ -636,9 +636,25 @@ Requires **Java 21** and **Maven 3.x**.
 <dependency>
     <groupId>org.entur.ror</groupId>
     <artifactId>netex-tools-lib</artifactId>
-    <version>0.0.51</version>
+    <version>VERSION</version>
 </dependency>
 ```
+
+Replace `VERSION` with the version in the Maven Central badge above.
+
+## Releasing
+
+Pushes to `main` only build. To publish a release to Maven Central, open
+[Actions > Release](https://github.com/entur/netex-tools/actions/workflows/release.yml),
+click **Run workflow** and choose the increment:
+
+| From `1.2.3-SNAPSHOT` | Releases | Next version |
+|---|---|---|
+| `patch` (default) | 1.2.3 | 1.2.4-SNAPSHOT |
+| `minor` | 1.3.0 | 1.3.1-SNAPSHOT |
+| `major` | 2.0.0 | 2.0.1-SNAPSHOT |
+
+The workflow commits both versions to `main` and tags the release. Do not change the version in `pom.xml` by hand.
 
 ## Illustration
 
