@@ -20,7 +20,7 @@
     <properties>
         <!-- keep list sorted on property name -->
         <!-- Lib versions -  -->
-        <jackson.version>2.23.0</jackson.version>
+        <jackson.version>2.23.1</jackson.version>
         <org.apache.commons.version>3.22.0</org.apache.commons.version>
         <!--jaxb-runtime.version>4.0.4</jaxb-runtime.version -->
 
@@ -28,7 +28,7 @@
 
         <!-- Other properties -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <kotlin.version>2.4.21</kotlin.version>
+        <kotlin.version>2.5.0</kotlin.version>
         <kotlinx.serialization.version>1.13.0</kotlinx.serialization.version>
 
         <!-- Test lib versions -->
@@ -174,7 +174,7 @@
             <plugin>
                 <groupId>org.jetbrains.dokka</groupId>
                 <artifactId>dokka-maven-plugin</artifactId>
-                <version>2.3.0</version>
+                <version>2.3.1</version>
                 <executions>
                     <execution>
                         <id>dokka-javadoc-jar</id>
